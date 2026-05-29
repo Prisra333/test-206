@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>test-206 | イノベーション企業</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f0f4f8; --surface:#ffffff; --ink:#2b2722; --sub:#6b6258;
+    --accent:#4a86e8; --accent-deep:#2a56c6; --line:#e7e0d4;
+    --serif:"Shippori Mincho B1", serif; --sans:"Noto Sans JP", sans-serif;
+    --shadow:0 10px 30px rgba(60,48,30,.08); --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.4}
+  section{padding:88px 22px}
+  .wrap{max-width:920px;margin:0 auto}
+  .center{text-align:center}
+  .sec-title{font-size:clamp(28px,7vw,40px);position:relative;display:inline-block;padding-bottom:14px}
+  .sec-title::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:3px;background:var(--accent);border-radius:2px}
+  .lead{color:var(--sub);font-size:16px;max-width:34em;margin:26px auto 0}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.on{opacity:1;transform:none}
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),#3a2f22 url("https://picsum.photos/seed/test-206/1600/900") center/cover no-repeat}
+  .hero h1{color:#fff;font-size:clamp(34px,9vw,58px);text-shadow:0 2px 18px rgba(0,0,0,.45);letter-spacing:.04em}
+  .hero p{color:rgba(255,255,255,.92);margin:22px auto 34px;max-width:26em;font-size:clamp(15px,4vw,18px);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .btn{display:inline-block;background:var(--accent);color:#3a2c14;font-weight:700;padding:15px 40px;border-radius:999px;text-decoration:none;font-size:16px;box-shadow:0 8px 24px rgba(74,134,232,.35);transition:transform .25s,box-shadow .25s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(74,134,232,.45)}
+  .features{background:var(--bg)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:48px}
+  .card{background:linear-gradient(160deg,#fffdf9,#f3ece0);border:1px solid var(--line);border-radius:var(--radius);padding:34px 26px;box-shadow:var(--shadow);text-align:center}
+  .card .emoji{font-size:40px;line-height:1;display:block;margin-bottom:16px}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{color:var(--sub);font-size:15px}
+  .concept{background:var(--accent-deep);color:#fdf8ef}
+  .concept .sec-title{color:#fff}
+  .concept .sec-title::after{background:#fff}
+  .concept .lead{color:rgba(255,255,255,.88)}
+  .menu{background:var(--surface)}
+  .menu-list{display:grid;gap:18px;margin-top:46px}
+  .menu-item{display:flex;align-items:baseline;gap:14px;border-bottom:1px dashed var(--line);padding:18px 6px;flex-wrap:wrap}
+  .menu-item .name{font-family:var(--serif);font-size:19px;font-weight:700}
+  .menu-item .dot{flex:1;border-bottom:1px dotted #ccc3b3;transform:translateY(-4px)}
+  .menu-item .price{font-weight:700;color:var(--accent-deep);white-space:nowrap}
+  .menu-item .desc{display:block;color:var(--sub);font-size:14px;margin-top:4px;width:100%}
+  .voice{background:var(--bg)}
+  .quote{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 30px;max-width:640px;margin:44px auto 0;position:relative}
+  .quote::before{content:"“";position:absolute;top:6px;left:22px;font-family:var(--serif);font-size:72px;color:var(--accent);opacity:.4;line-height:1}
+  .quote p{font-style:italic;font-size:16px;color:var(--ink)}
+  .quote .who{display:block;margin-top:18px;color:var(--sub);font-style:normal;font-size:14px;text-align:right}
+  .access{background:var(--surface)}
+  .info{max-width:520px;margin:40px auto 0}
+  .info-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .info-row .k{font-weight:700;min-width:84px;color:var(--accent-deep)}
+  .info-row .v{color:var(--sub)}
+  .cta{background:linear-gradient(135deg,var(--accent-deep),var(--accent));color:#fff;text-align:center}
+  .cta h2{font-size:clamp(26px,7vw,40px);color:#fff;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+  .cta p{margin:18px auto 30px;max-width:24em;color:rgba(255,255,255,.92)}
+  .cta .btn{background:#fff;color:var(--accent-deep)}
+  footer{background:#2b2722;color:#c9c0b3;text-align:center;padding:40px 22px;font-size:13px}
+  footer .brand{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:8px}
+</style>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <h1>イノベーションの先端へ</h1>
+    <p>最新の技術と豊富な経験で、お客様のビジネスを加速させます。</p>
+    <a href="#cta" class="btn">詳細を見る</a>
+  </div></header>
+
+  <section class="features"><div class="wrap center">
+    <h2 class="sec-title reveal">私たちについて</h2>
+    <p class="lead reveal">test-206は、革新的なテクノロジーと豊富な経験を持つ企業です。お客様のビジネスを成功に導くため、最適なソリューションを提供します。</p>
+  </div></section>
+
+  <section class="features" style="padding-top:0"><div class="wrap"><div class="cards">
+    <div class="card reveal"><span class="emoji">💡</span><h3>革新的なアイデア</h3><p>常に新しいアイデアを追求し、お客様のビジネスに最適なソリューションを提案します。</p></div>
+    <div class="card reveal"><span class="emoji">💻</span><h3>最先端のテクノロジー</h3><p>最新のテクノロジーを活用し、効率的かつ高品質なサービスを提供します。</p></div>
+    <div class="card reveal"><span class="emoji">🤝</span><h3>パートナーシップ</h3><p>お客様との信頼関係を大切にし、共に成長するパートナーとしてサポートします。</p></div>
+  </div></div></section>
+
+  <section class="concept"><div class="wrap center">
+    <h2 class="sec-title reveal">大切にしていること</h2>
+    <p class="lead reveal">お客様の成功を第一に考え、常に最高の結果を追求します。信頼と誠実さを基盤に、お客様との長期的な関係を築きます。</p>
+  </div></section>
+
+  <section class="menu"><div class="wrap center">
+    <h2 class="sec-title reveal">サービス</h2>
+    <div class="menu-list">
+      <div class="menu-item reveal"><span class="name">システム開発</span><span class="dot"></span><span class="price">見積もり依頼</span><span class="desc">カスタマイズ可能なシステム開発サービス。</span></div>
+      <div class="menu-item reveal"><span class="name">アプリ開発</span><span class="dot"></span><span class="price">見積もり依頼</span><span class="desc">モバイルアプリケーションの開発と運用。</span></div>
+      <div class="menu-item reveal"><span class="name">コンサルティング</span><span class="dot"></span><span class="price">無料相談</span><span class="desc">ビジネス戦略の立案と実行支援。</span></div>
+      <div class="menu-item reveal"><span class="name">サポート</span><span class="dot"></span><span class="price">月額料金</span><span class="desc">システム運用のサポートと保守。</span></div>
+    </div>
+  </div></section>
+
+  <section class="voice"><div class="wrap center">
+    <h2 class="sec-title reveal">お客様の声</h2>
+    <div class="quote reveal"><p>迅速な対応と高品質なサービスに大満足です。今後も引き続きお世話になります。</p><span class="who">— 大手企業の担当者</span></div>
+  </div></section>
+
+  <section class="access"><div class="wrap center">
+    <h2 class="sec-title reveal">アクセス</h2>
+    <div class="info reveal">
+      <div class="info-row"><span class="k">本社所在地</span><span class="v">東京都港区 ○○ 1-2-3</span></div>
+      <div class="info-row"><span class="k">最寄り駅</span><span class="v">○○駅 徒歩5分</span></div>
+      <div class="info-row"><span class="k">電話番号</span><span class="v">03-1234-5678</span></div>
+    </div>
+  </div></section>
+
+  <section class="cta" id="cta"><div class="wrap">
+    <h2>一緒に未来を創りましょう</h2>
+    <p>test-206は、お客様のビジネスを成功に導く最良のパートナーです。</p>
+    <a href="#" class="btn">お問い合わせ</a>
+  </div></section>
+
+  <footer><div class="brand">test-206</div><div>© 2023 test-206. All rights reserved.</div></footer>
+
+  <script>
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.08)+'s';io.observe(el)});
+  </script>
+</body>
+</html>
